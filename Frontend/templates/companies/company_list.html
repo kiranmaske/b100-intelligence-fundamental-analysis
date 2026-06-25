@@ -1,0 +1,19 @@
+<form method="GET">
+    <input type="text"
+           name="q"
+           value="{{ query }}"
+           placeholder="Search Company">
+    <button type="submit">Search</button>
+</form>
+
+<ul>
+{% for company in companies %}
+    <li>
+        <a href="/companies/{{ company.id }}/">
+            {{ company.id }} - {{ company.company_name }}
+        </a>
+    </li>
+{% empty %}
+    <li>No companies found</li>
+{% endfor %}
+</ul>
